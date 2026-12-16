@@ -5,3 +5,8 @@ local.properties
 *.apk
 *.idsig
 build-manual/
+
+# Signing secrets, never commit
+keystore.properties
+*.keystore
+*.jks
