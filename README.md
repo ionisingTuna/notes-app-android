@@ -1,5 +1,7 @@
 # Notes
 
+[Watch the 8 second promo](promo/promo.mp4)
+
 Simple Android note app. List, create, edit and delete notes.
 Notes are stored locally on the phone with SharedPreferences. No account, no network, no tracking.
 
