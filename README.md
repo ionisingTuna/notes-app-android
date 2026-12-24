@@ -1,5 +1,7 @@
 # Notes
 
+https://github.com/user-attachments/assets/88305a2b-f437-4ad0-930e-2a7e8e803b9e
+
 [Watch the 8 second promo](promo/promo.mp4)
 
 Simple Android note app. List, create, edit and delete notes.
