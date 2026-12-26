@@ -24,3 +24,22 @@ Open in Android Studio, or build a debug APK with Gradle:
 Debug APK lands in app/build/outputs/apk/debug/.
 
 Long press a note in the list to delete it.
+
+## Architecture
+
+```mermaid
+flowchart TD
+    A["Android launches MainActivity.java"] --> B["Show the note list or editor"]
+    B --> C["Create, edit or delete a note"]
+    C <-->|"Read and save on device"| D["Android SharedPreferences"]
+    C --> B
+```
+
+## Local setup
+
+```mermaid
+flowchart TD
+    A["JDK 17 and Android SDK / build tools 35"] --> B["Open the project in Android Studio"]
+    A --> C["gradle :app:assembleDebug"]
+    C --> D["Debug APK in app/build/outputs/apk/debug"]
+```
