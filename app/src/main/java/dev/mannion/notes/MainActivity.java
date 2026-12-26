@@ -2,6 +2,7 @@ package dev.mannion.notes;
 
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.os.Bundle;
@@ -17,6 +18,10 @@ import android.widget.ListView;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import java.io.IOException;
+import java.io.OutputStream;
+import java.io.OutputStreamWriter;
+import java.io.Writer;
 import java.nio.charset.StandardCharsets;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -25,6 +30,8 @@ import java.util.List;
 import java.util.Locale;
 
 public class MainActivity extends Activity {
+    private static final int EXPORT_TEXT = 1;
+
     private static class Note {
         long id;
         String title;
@@ -112,6 +119,10 @@ public class MainActivity extends Activity {
         Button add = button("+ New note");
         add.setOnClickListener(v -> showEditor(null));
         layout.addView(add);
+        Button export = button("Export notes as text");
+        export.setEnabled(!notes.isEmpty());
+        export.setOnClickListener(v -> chooseExportLocation());
+        layout.addView(export);
         if (notes.isEmpty()) {
             TextView empty = new TextView(this);
             empty.setText("No notes yet. Tap New note to write one.");
@@ -151,6 +162,40 @@ public class MainActivity extends Activity {
         hint.setGravity(Gravity.CENTER);
         layout.addView(hint);
         setContentView(layout);
+    }
+
+    private void chooseExportLocation() {
+        Intent create = new Intent(Intent.ACTION_CREATE_DOCUMENT)
+                .addCategory(Intent.CATEGORY_OPENABLE)
+                .setType("text/plain")
+                .putExtra(Intent.EXTRA_TITLE, "notes.txt");
+        try {
+            startActivityForResult(create, EXPORT_TEXT);
+        } catch (android.content.ActivityNotFoundException e) {
+            Toast.makeText(this, "No file picker is available", Toast.LENGTH_LONG).show();
+        }
+    }
+
+    @Override protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode != EXPORT_TEXT || resultCode != RESULT_OK || data == null || data.getData() == null) return;
+        try (OutputStream stream = getContentResolver().openOutputStream(data.getData(), "wt")) {
+            if (stream == null) throw new IOException("No output available");
+            try (Writer writer = new OutputStreamWriter(stream, StandardCharsets.UTF_8)) {
+                for (int i = 0; i < notes.size(); i++) {
+                    if (i > 0) writer.write("\n\n--------------------\n\n");
+                    Note note = notes.get(i);
+                    writer.write(note.title);
+                    writer.write("\n\n");
+                    writer.write(note.body);
+                }
+                writer.write("\n");
+            }
+        } catch (IOException | SecurityException e) {
+            Toast.makeText(this, "Could not export notes", Toast.LENGTH_LONG).show();
+            return;
+        }
+        Toast.makeText(this, "Notes exported", Toast.LENGTH_SHORT).show();
     }
 
     private void showEditor(Note note) {
