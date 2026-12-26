@@ -29,7 +29,5 @@ jobs:
       - uses: gradle/actions/setup-gradle@d9d69bd53b82c40a04b07db222e699e178d0a04e # v6.5.0
         with:
           gradle-version: '8.9'
-      - name: Install Android SDK packages
-        run: sdkmanager 'platforms;android-35' 'build-tools;34.0.0'
       - name: Run tests and build
         run: gradle --no-daemon :app:testDebugUnitTest :app:assembleDebug
