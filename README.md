@@ -15,7 +15,7 @@ Mobile development: a small offline Android app with local storage, no account, 
 
 ## Build
 
-Requirements: JDK 17 and Android SDK platform 35, build-tools 35.
+Requirements: JDK 17, Gradle 8.9, Android SDK platform 35 and build-tools 34.0.0.
 
 Open in Android Studio, or build a debug APK with Gradle:
 
@@ -24,6 +24,15 @@ Open in Android Studio, or build a debug APK with Gradle:
 Debug APK lands in app/build/outputs/apk/debug/.
 
 Long press a note in the list to delete it.
+
+## Tests
+
+Run the note editor and storage tests with Robolectric, without a device or emulator:
+
+    gradle :app:testDebugUnitTest
+
+Android CI runs the tests and builds the debug APK on pull requests to `main`
+and pushes to `main`. It does not publish the APK.
 
 ## Architecture
 
@@ -39,7 +48,7 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-    A["JDK 17 and Android SDK / build tools 35"] --> B["Open the project in Android Studio"]
+    A["JDK 17 and Android SDK 35 / build-tools 34.0.0"] --> B["Open the project in Android Studio"]
     A --> C["gradle :app:assembleDebug"]
     C --> D["Debug APK in app/build/outputs/apk/debug"]
 ```
